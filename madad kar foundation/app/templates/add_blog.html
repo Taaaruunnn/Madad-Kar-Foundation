@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Add Blog Post — Madad Kar Foundation{% endblock %}
+
+{% block content %}
+
+<div class="section-pad">
+    <div class="container">
+
+        <div class="page-header reveal">
+            <div class="section-label">Admin</div>
+            <h1 class="section-title">New Blog <span>Post</span></h1>
+            <div class="page-header-line"></div>
+        </div>
+
+        <div class="form-wrapper reveal">
+            <div class="form-card">
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="form-group">
+                        <label class="form-label-premium">Post Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="Enter a compelling title..."
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label-premium">Content</label>
+                        <textarea name="content" class="form-control" rows="8" placeholder="Write your story here..."
+                            required></textarea>
+                    </div>
+
+                    <div style="display:flex;gap:1rem;margin-top:2rem;">
+                        <button type="submit" class="btn-gold" style="flex:1;justify-content:center;padding:0.95rem;">✦
+                            Publish Post</button>
+                        <a href="{{ url_for('admin.dashboard') }}" class="btn-ghost" style="flex:0 0 auto;">←
+                            Back</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

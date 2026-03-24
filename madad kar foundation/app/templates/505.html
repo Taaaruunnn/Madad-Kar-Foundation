@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}505 — Server Error{% endblock %}
+
+{% block content %}
+
+<div class="error-page">
+    <div style="text-align:center;">
+        <div class="error-code">505</div>
+        <h2
+            style="font-family:'Inter',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text-primary);margin-bottom:0.75rem;">
+            Server Error</h2>
+        <p style="color:var(--text-muted);margin-bottom:2rem;font-size:0.9rem;">Something went wrong on our end. Please
+            try again in a moment.</p>
+        <a href="/" class="btn-gold">← Back to Home</a>
+    </div>
+</div>
+
+{% endblock %}

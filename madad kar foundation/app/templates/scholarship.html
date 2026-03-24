@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Scholarship — Madad Kar Foundation{% endblock %}
+
+{% block content %}
+
+<div class="section-pad" style="
+  background-image:
+    linear-gradient(135deg, rgba(3,4,10,0.85) 0%, rgba(7,12,26,0.75) 50%, rgba(3,4,10,0.90) 100%),
+    url({{ url_for('static', filename='images/scholarship.png') }});
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+">
+    <div class="container">
+
+        <div class="page-header reveal">
+            <div class="section-label">Education Initiative</div>
+            <h1 class="section-title">Scholarship <span>Application</span></h1>
+            <p class="lead">We believe every child deserves access to quality education, regardless of their family's
+                financial situation.</p>
+            <div class="page-header-line"></div>
+        </div>
+
+        <div class="form-wrapper reveal">
+
+            <!-- Eligibility -->
+            <div class="info-box mb-4">
+                <div class="info-box-title">✦ Eligibility Criteria</div>
+                <ul>
+                    <li>Must belong to a rural background</li>
+                    <li>Annual family income below ₹2,00,000</li>
+                    <li>Valid academic proof required (marksheet / bonafide)</li>
+                </ul>
+            </div>
+
+            <!-- Form -->
+            <div class="form-card">
+                <form method="POST" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+
+                    <div class="form-group">
+                        <label class="form-label-premium">{{ form.name.label.text }}</label>
+                        {{ form.name(class="form-control", placeholder="Student's full name") }}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label-premium">{{ form.email.label.text }}</label>
+                        {{ form.email(class="form-control", placeholder="your@email.com") }}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label-premium">{{ form.income.label.text }}</label>
+                        <div style="position:relative;">
+                            <span
+                                style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:700;font-size:0.9rem;">₹</span>
+                            {{ form.income(class="form-control", style="padding-left:2rem;", placeholder="Annual family
+                            income") }}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label-premium">Upload Academic Document (PDF)</label>
+                        <div style="border:2px dashed var(--border);border-radius:var(--radius-sm);padding:1.5rem;text-align:center;transition:var(--transition);"
+                            id="fileDropZone">
+                            <div style="font-size:1.8rem;margin-bottom:0.5rem;">📄</div>
+                            <div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.75rem;">Drag &
+                                drop your PDF here, or click to browse</div>
+                            <input type="file" name="document" id="docInput" accept=".pdf" required
+                                style="display:none;">
+                            <button type="button" class="btn-ghost"
+                                onclick="document.getElementById('docInput').click()"
+                                style="padding:0.5rem 1.25rem;font-size:0.8rem;">Browse File</button>
+                            <div id="fileName"
+                                style="margin-top:0.5rem;font-size:0.75rem;color:var(--gold);display:none;"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:2rem;">
+                        {{ form.submit(class="btn-gold",
+                        style="width:100%;justify-content:center;font-size:1rem;padding:1rem;") }}
+                    </div>
+
+                    <p style="text-align:center;font-size:0.72rem;color:var(--text-muted);margin-top:1rem;">
+                        Applications are reviewed within 7 working days.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    const input = document.getElementById('docInput');
+    const name = document.getElementById('fileName');
+    const zone = document.getElementById('fileDropZone');
+    input.addEventListener('change', () => {
+        if (input.files[0]) {
+            name.textContent = '✓ ' + input.files[0].name;
+            name.style.display = 'block';
+            zone.style.borderColor = 'var(--gold)';
+        }
+    });
+</script>
+{% endblock %}
+
+{% endblock %}

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Madad Kar Foundation — Empowering rural communities through education, scholarships, and sustainable development.">
+  <title>{% block title %}Madad Kar Foundation{% endblock %}</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════
+     PREMIUM NAVBAR
+     ════════════════════════════════════════ -->
+  <nav class="navbar-premium" id="mainNav">
+    <div class="container d-flex align-items-center justify-content-between">
+
+      <!-- Brand -->
+      <a href="/" class="navbar-brand-premium">
+        <div class="brand-icon">M</div>
+        <div class="brand-text">
+          <span class="brand-name">Madad Kar</span>
+          <span class="brand-tagline">Foundation</span>
+        </div>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="nav-toggler d-lg-none" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Nav Links -->
+      <ul class="nav-links d-none d-lg-flex" id="navLinks">
+        <li><a href="/" class="nav-link-premium {% if request.endpoint == 'main.index' %}active{% endif %}">Home</a>
+        </li>
+        <li><a href="/donate"
+            class="nav-link-premium {% if request.endpoint == 'main.donate' %}active{% endif %}">Donate</a></li>
+        <li><a href="/volunteer"
+            class="nav-link-premium {% if request.endpoint == 'main.volunteer' %}active{% endif %}">Volunteer</a></li>
+        <li><a href="/scholarship"
+            class="nav-link-premium {% if request.endpoint == 'main.scholarship' %}active{% endif %}">Scholarship</a>
+        </li>
+        <li><a href="/gallery"
+            class="nav-link-premium {% if request.endpoint == 'main.gallery' %}active{% endif %}">Gallery</a></li>
+        <li><a href="/blog" class="nav-link-premium {% if request.endpoint == 'main.blog' %}active{% endif %}">Blog</a>
+        </li>
+
+        <!-- About dropdown -->
+        <li class="nav-dropdown" id="aboutDropdown" style="position:relative;list-style:none;">
+          <a href="#" class="nav-link-premium nav-cta" id="aboutBtn" onclick="event.preventDefault();"
+            style="display:flex;align-items:center;gap:0.35rem;user-select:none;">
+            About <span id="aboutArrow"
+              style="font-size:0.6rem;transition:transform 0.2s;display:inline-block;">▾</span>
+          </a>
+          <ul id="aboutMenu" style="
+            display:none;
+            position:absolute;
+            top:100%;
+            left:50%;
+            transform:translateX(-50%);
+            padding-top:10px;
+            background:transparent;
+            z-index:9999;
+            list-style:none;
+            margin:0;
+          ">
+            <div
+              style="background:rgba(10,12,22,0.97);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:12px;padding:0.5rem;min-width:160px;box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+              <li><a href="/drives"
+                  style="display:block;padding:0.55rem 1rem;font-size:0.82rem;font-weight:500;color:var(--text-secondary);border-radius:8px;text-decoration:none;transition:all 0.15s;"
+                  onmouseover="this.style.background='rgba(201,168,76,0.1)';this.style.color='var(--gold)'"
+                  onmouseout="this.style.background='';this.style.color='var(--text-secondary)'">Drives</a></li>
+              <li><a href="/transparency"
+                  style="display:block;padding:0.55rem 1rem;font-size:0.82rem;font-weight:500;color:var(--text-secondary);border-radius:8px;text-decoration:none;transition:all 0.15s;"
+                  onmouseover="this.style.background='rgba(201,168,76,0.1)';this.style.color='var(--gold)'"
+                  onmouseout="this.style.background='';this.style.color='var(--text-secondary)'">Transparency</a></li>
+              <li><a href="/contact"
+                  style="display:block;padding:0.55rem 1rem;font-size:0.82rem;font-weight:500;color:var(--text-secondary);border-radius:8px;text-decoration:none;transition:all 0.15s;"
+                  onmouseover="this.style.background='rgba(201,168,76,0.1)';this.style.color='var(--gold)'"
+                  onmouseout="this.style.background='';this.style.color='var(--text-secondary)'">Contact</a></li>
+            </div>
+          </ul>
+        </li>
+      </ul>
+
+      <script>
+        (function () {
+          var dd = document.getElementById('aboutDropdown');
+          var btn = document.getElementById('aboutBtn');
+          var menu = document.getElementById('aboutMenu');
+          var arrow = document.getElementById('aboutArrow');
+          if (!dd) return;
+
+          function open() { menu.style.display = 'block'; arrow.style.transform = 'rotate(180deg)'; }
+          function close() { menu.style.display = 'none'; arrow.style.transform = ''; }
+
+          // Toggle on click
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            menu.style.display === 'block' ? close() : open();
+          });
+
+          // Also open on hover for convenience
+          dd.addEventListener('mouseenter', open);
+          dd.addEventListener('mouseleave', close);
+
+          // Close if clicking outside
+          document.addEventListener('click', function (e) {
+            if (!dd.contains(e.target)) close();
+          });
+        })();
+      </script>
+
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="container d-lg-none" id="mobileMenu"
+      style="display:none!important;padding-top:0.75rem;padding-bottom:0.5rem;">
+      <ul class="nav-links" style="gap:0.1rem;">
+        <li><a href="/" class="nav-link-premium">Home</a></li>
+        <li><a href="/donate" class="nav-link-premium">Donate</a></li>
+        <li><a href="/volunteer" class="nav-link-premium">Volunteer</a></li>
+        <li><a href="/scholarship" class="nav-link-premium">Scholarship</a></li>
+        <li><a href="/gallery" class="nav-link-premium">Gallery</a></li>
+        <li><a href="/blog" class="nav-link-premium">Blog</a></li>
+        <li
+          style="padding-left:0.5rem;font-size:0.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);padding-top:0.5rem;">
+          About</li>
+        <li><a href="/drives" class="nav-link-premium" style="padding-left:1.25rem;">Drives</a></li>
+        <li><a href="/transparency" class="nav-link-premium" style="padding-left:1.25rem;">Transparency</a></li>
+        <li><a href="/contact" class="nav-link-premium" style="padding-left:1.25rem;">Contact</a></li>
+        <li><a href="/admin/login" class="nav-link-premium"
+            style="font-size:0.75rem;color:var(--text-muted)!important;">Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+     FLASH MESSAGES
+     ════════════════════════════════════════ -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-container" id="flashContainer">
+    {% for category, message in messages %}
+    <div class="flash-alert alert-{{ category }}" id="flash-{{ loop.index }}">
+      <span>{% if category == 'success' %}✓{% elif category == 'danger' %}✕{% else %}ℹ{% endif %}</span>
+      <span>{{ message }}</span>
+      <button class="flash-close" onclick="document.getElementById('flash-{{ loop.index }}').remove()">✕</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <!-- ════════════════════════════════════════
+     PAGE CONTENT
+     ════════════════════════════════════════ -->
+  <div class="page-wrapper">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- ════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">Madad Kar Foundation</div>
+          <p class="footer-desc mt-1">
+            Empowering rural communities through education, support, and sustainable development since 2018.
+          </p>
+        </div>
+        <div class="col-lg-2 col-md-3 col-6">
+          <div
+            style="font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">
+            Programs</div>
+          <a href="/donate" class="footer-link d-block">Donate</a>
+          <a href="/scholarship" class="footer-link d-block">Scholarships</a>
+          <a href="/volunteer" class="footer-link d-block">Volunteer</a>
+        </div>
+        <div class="col-lg-2 col-md-3 col-6">
+          <div
+            style="font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">
+            Company</div>
+          <a href="/blog" class="footer-link d-block">Blog</a>
+          <a href="/contact" class="footer-link d-block">Contact</a>
+          <a href="/admin/login" class="footer-link d-block">Admin</a>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div
+            style="font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">
+            Impact</div>
+          <div style="display:flex;gap:1.5rem;">
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);">500+
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">Students</div>
+            </div>
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);">120+
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">Volunteers</div>
+            </div>
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);">75+
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">Drives</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="footer-bottom">
+        <span>© 2025 Madad Kar Foundation. All rights reserved.</span>
+        <span style="color:var(--gold);font-size:0.7rem;">Made with ❤ for communities</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+
+</html>

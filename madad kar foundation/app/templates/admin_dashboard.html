@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Madad Kar Foundation{% endblock %}
+
+{% block content %}
+
+<div class="section-pad-sm" style="padding-top:2rem;">
+    <div class="container">
+
+        <!-- Dashboard Header -->
+        <div class="dashboard-header reveal">
+            <div>
+                <div class="section-label">Admin Panel</div>
+                <h1 style="font-size:2rem;margin-bottom:0;">Foundation <span style="color:var(--gold);">Dashboard</span>
+                </h1>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+                <a href="{{ url_for('admin.add_blog') }}" class="btn-gold"
+                    style="padding:0.6rem 1.25rem;font-size:0.85rem;">✍ Write Blog</a>
+                <a href="{{ url_for('admin.add_drive') }}" class="btn-ghost"
+                    style="padding:0.6rem 1.25rem;font-size:0.85rem;">🚗 Add Drive</a>
+                <a href="{{ url_for('auth.admin_logout') }}" class="btn-danger-ghost">⎋ Sign Out</a>
+            </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="row g-3 mb-4 reveal">
+            <div class="col-md-4">
+                <div class="gold-card p-3 d-flex align-items-center gap-3">
+                    <div
+                        style="width:44px;height:44px;border-radius:12px;background:rgba(201,168,76,0.15);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">
+                        💰</div>
+                    <div>
+                        <div
+                            style="font-size:1.5rem;font-weight:700;font-family:'Playfair Display',serif;color:var(--gold);">
+                            {{ donations.total }}</div>
+                        <div
+                            style="font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);">
+                            Total Donations</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card p-3 d-flex align-items-center gap-3">
+                    <div
+                        style="width:44px;height:44px;border-radius:12px;background:rgba(79,142,247,0.12);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">
+                        🤝</div>
+                    <div>
+                        <div
+                            style="font-size:1.5rem;font-weight:700;font-family:'Playfair Display',serif;color:var(--accent);">
+                            {{ volunteers.total }}</div>
+                        <div
+                            style="font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);">
+                            Volunteers</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card p-3 d-flex align-items-center gap-3">
+                    <div
+                        style="width:44px;height:44px;border-radius:12px;background:rgba(16,185,129,0.1);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">
+                        🎓</div>
+                    <div>
+                        <div
+                            style="font-size:1.5rem;font-weight:700;font-family:'Playfair Display',serif;color:#6ee7b7;">
+                            {{ applications.total }}</div>
+                        <div
+                            style="font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);">
+                            Applications</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Donations Table -->
+        <div class="data-table-wrapper reveal">
+            <div class="data-table-header">
+                <div class="data-table-title">💰 Donations</div>
+                <div class="data-table-count">{{ donations.total }} records</div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Amount</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if donations.items %}
+                        {% for d in donations.items %}
+                        <tr>
+                            <td style="color:var(--text-primary);font-weight:500;">{{ d.name }}</td>
+                            <td><span style="color:var(--gold);font-weight:700;">₹{{ "{:,}".format(d.amount) }}</span>
+                            </td>
+                            <td><span class="badge-type">{{ d.donation_type }}</span></td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr class="empty-row">
+                            <td colspan="3">No donations recorded yet.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Volunteers Table -->
+        <div class="data-table-wrapper reveal">
+            <div class="data-table-header">
+                <div class="data-table-title">🤝 Volunteers</div>
+                <div class="data-table-count">{{ volunteers.total }} records</div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if volunteers.items %}
+                        {% for v in volunteers.items %}
+                        <tr>
+                            <td style="color:var(--text-primary);font-weight:500;">{{ v.name }}</td>
+                            <td>{{ v.email }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr class="empty-row">
+                            <td colspan="2">No volunteers registered yet.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Scholarship Table -->
+        <div class="data-table-wrapper reveal">
+            <div class="data-table-header">
+                <div class="data-table-title">🎓 Scholarship Applications</div>
+                <div class="data-table-count">{{ applications.total }} records</div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Document</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if applications.items %}
+                        {% for a in applications.items %}
+                        <tr>
+                            <td style="color:var(--text-primary);font-weight:500;">{{ a.name }}</td>
+                            <td>{{ a.email }}</td>
+                            <td>
+                                <a href="/uploads/{{ a.document_filename }}" target="_blank" class="btn-view">View PDF
+                                    ↗</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr class="empty-row">
+                            <td colspan="3">No applications submitted yet.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Drives ── -->
+        <div class="data-table-wrapper reveal">
+            <div class="data-table-header">
+                <div class="data-table-title">🚗 Community Drives</div>
+                <div class="data-table-count">{{ drives|length }} records</div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if drives %}
+                        {% for d in drives %}
+                        <tr>
+                            <td style="color:var(--text-primary);font-weight:500;">{{ d.title }}</td>
+                            <td><span class="badge-type">{{ d.drive_type }}</span></td>
+                            <td>{{ d.date }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr class="empty-row">
+                            <td colspan="3">No drives added yet.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Gallery Upload ── -->
+        <div class="data-table-wrapper reveal">
+            <div class="data-table-header">
+                <div class="data-table-title">🖼️ Gallery — Upload Image</div>
+            </div>
+            <div style="padding:1.5rem 1.75rem;">
+                <form method="POST" action="{{ url_for('admin.upload_gallery') }}" enctype="multipart/form-data"
+                    style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div style="flex:1;min-width:200px;">
+                        <label class="form-label-premium">Select Image (jpg/png/webp)</label>
+                        <input type="file" name="image" accept="image/*" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn-gold" style="padding:0.75rem 1.5rem;white-space:nowrap;">↑
+                        Upload</button>
+                </form>
+                {% if gallery %}
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1.25rem;">
+                    {% for img in gallery %}
+                    <img src="{{ url_for('main.uploaded_file', filename=img.filename) }}"
+                        style="width:80px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--border-subtle);">
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- ── Transparency Reports Upload ── -->
+        <div class="data-table-wrapper reveal">
+            <div class="data-table-header">
+                <div class="data-table-title">📄 Transparency — Upload Report</div>
+            </div>
+            <div style="padding:1.5rem 1.75rem;">
+                <form method="POST" action="{{ url_for('admin.upload_report') }}" enctype="multipart/form-data"
+                    style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div style="flex:1;min-width:180px;">
+                        <label class="form-label-premium">Report Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="e.g. Annual Report 2024"
+                            required>
+                    </div>
+                    <div style="flex:1;min-width:180px;">
+                        <label class="form-label-premium">PDF File</label>
+                        <input type="file" name="report" accept=".pdf" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn-gold" style="padding:0.75rem 1.5rem;white-space:nowrap;">↑
+                        Upload</button>
+                </form>
+                {% if reports %}
+                <div style="margin-top:1.25rem;">
+                    {% for r in reports %}
+                    <div
+                        style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;border-bottom:1px solid var(--border-subtle);">
+                        <span style="font-size:0.85rem;color:var(--text-secondary);">📄 {{ r.title }}</span>
+                        <a href="{{ url_for('main.uploaded_file', filename=r.filename) }}" target="_blank"
+                            class="btn-view" style="margin-left:auto;">View ↗</a>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

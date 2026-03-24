@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — Madad Kar Foundation{% endblock %}
+
+{% block content %}
+
+<div style="min-height:80vh;display:flex;align-items:center;justify-content:center;padding:2rem 0;">
+    <div style="width:100%;max-width:440px;">
+
+        <!-- Header -->
+        <div style="text-align:center;margin-bottom:2rem;" class="reveal">
+            <div
+                style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--gold),#e8b84b);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:#07080d;margin:0 auto 1rem;box-shadow:0 0 32px var(--gold-glow);">
+                M</div>
+            <div class="section-label" style="justify-content:center;">Secure Access</div>
+            <h1 style="font-size:1.8rem;margin-bottom:0.25rem;">Admin <span style="color:var(--gold);">Portal</span>
+            </h1>
+            <p style="font-size:0.85rem;color:var(--text-muted);">Restricted to authorized personnel only</p>
+        </div>
+
+        <!-- Card -->
+        <div class="form-card reveal reveal-delay-1" style="border-color:var(--border);">
+            <form method="POST">
+                {{ form.hidden_tag() }}
+
+                <div class="form-group">
+                    <label class="form-label-premium">{{ form.username.label.text }}</label>
+                    {{ form.username(class="form-control", placeholder="admin@madadkar.org") }}
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label-premium">{{ form.password.label.text }}</label>
+                    {{ form.password(class="form-control", placeholder="••••••••") }}
+                </div>
+
+                <div style="margin-top:2rem;">
+                    {{ form.submit(class="btn-gold",
+                    style="width:100%;justify-content:center;font-size:1rem;padding:1rem;") }}
+                </div>
+            </form>
+
+            <p style="text-align:center;font-size:0.72rem;color:var(--text-muted);margin-top:1.25rem;">
+                🔒 Protected by end-to-end encryption
+            </p>
+        </div>
+
+        <div style="text-align:center;margin-top:1.5rem;">
+            <a href="/" style="font-size:0.78rem;color:var(--text-muted);text-decoration:none;transition:color 0.2s;"
+                onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">← Back to
+                Website</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

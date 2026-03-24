@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Add Drive — Madad Kar Foundation{% endblock %}
+
+{% block content %}
+<div class="section-pad">
+    <div class="container">
+        <div class="page-header reveal">
+            <div class="section-label">Admin</div>
+            <h1 class="section-title">Add Community <span>Drive</span></h1>
+            <div class="page-header-line"></div>
+        </div>
+        <div class="form-wrapper reveal">
+            <div class="form-card">
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="form-group">
+                        <label class="form-label-premium">Drive Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="e.g. Health Camp — Nashik"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label-premium">Description</label>
+                        <textarea name="description" class="form-control" rows="4" placeholder="Describe the drive..."
+                            required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label-premium">Drive Type</label>
+                        <select name="drive_type" class="form-select" required>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="past">Past</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label-premium">Date</label>
+                        <input type="text" name="date" class="form-control" placeholder="e.g. March 15, 2025" required>
+                    </div>
+
+                    <div style="display:flex;gap:1rem;margin-top:2rem;">
+                        <button type="submit" class="btn-gold" style="flex:1;justify-content:center;padding:0.95rem;">✦
+                            Add Drive</button>
+                        <a href="{{ url_for('admin.dashboard') }}" class="btn-ghost">← Back</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Donate — Madad Kar Foundation{% endblock %}
+
+{% block content %}
+
+<div class="section-pad" style="
+  background-image:
+    linear-gradient(135deg, rgba(3,4,10,0.85) 0%, rgba(7,12,26,0.75) 50%, rgba(3,4,10,0.90) 100%),
+    url({{ url_for('static', filename='images/donation.png') }});
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+">
+    <div class="container">
+
+        <!-- Page Header -->
+        <div class="page-header reveal">
+            <div class="section-label">Support Us</div>
+            <h1 class="section-title">Make a <span>Donation</span></h1>
+            <p class="lead">Your generosity directly transforms the lives of children and families in rural India.</p>
+            <div class="page-header-line"></div>
+        </div>
+
+        <!-- Form -->
+        <div class="form-wrapper reveal">
+            <div class="form-card">
+
+                <!-- Mini Impact Row -->
+                <div class="d-flex gap-3 justify-content-center mb-4 flex-wrap">
+                    <div
+                        style="text-align:center;padding:0.6rem 1.1rem;background:var(--gold-dim);border:1px solid var(--border);border-radius:var(--radius-sm);">
+                        <div style="font-size:1rem;font-weight:700;color:var(--gold);">₹500</div>
+                        <div style="font-size:0.65rem;color:var(--text-muted);">Feeds a family</div>
+                    </div>
+                    <div
+                        style="text-align:center;padding:0.6rem 1.1rem;background:var(--gold-dim);border:1px solid var(--border);border-radius:var(--radius-sm);">
+                        <div style="font-size:1rem;font-weight:700;color:var(--gold);">₹1,500</div>
+                        <div style="font-size:0.65rem;color:var(--text-muted);">Funds education</div>
+                    </div>
+                    <div
+                        style="text-align:center;padding:0.6rem 1.1rem;background:var(--gold-dim);border:1px solid var(--border);border-radius:var(--radius-sm);">
+                        <div style="font-size:1rem;font-weight:700;color:var(--gold);">₹5,000</div>
+                        <div style="font-size:0.65rem;color:var(--text-muted);">Full scholarship</div>
+                    </div>
+                </div>
+
+                <div class="gold-divider" style="margin:1.25rem 0 2rem;"></div>
+
+                <form method="POST" id="donateForm">
+                    {{ form.hidden_tag() }}
+
+                    <div class="form-group">
+                        <label class="form-label-premium">{{ form.name.label.text }}</label>
+                        {{ form.name(class="form-control", placeholder="Your full name") }}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label-premium">{{ form.email.label.text }}</label>
+                        {{ form.email(class="form-control", placeholder="your@email.com") }}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label-premium">{{ form.amount.label.text }}</label>
+                        <div style="position:relative;">
+                            <span
+                                style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:700;font-size:0.9rem;">₹</span>
+                            {{ form.amount(class="form-control", style="padding-left:2rem;", placeholder="Enter amount")
+                            }}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label-premium">{{ form.donation_type.label.text }}</label>
+                        {{ form.donation_type(class="form-select") }}
+                    </div>
+
+                    <div style="margin-top:2rem;">
+                        {{ form.submit(class="btn-gold",
+                        style="width:100%;justify-content:center;font-size:1rem;padding:1rem;") }}
+                    </div>
+
+                    <p style="text-align:center;font-size:0.72rem;color:var(--text-muted);margin-top:1rem;">
+                        🔒 Secure & encrypted · 100% goes to the cause
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

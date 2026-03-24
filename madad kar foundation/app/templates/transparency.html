@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Transparency — Madad Kar Foundation{% endblock %}
+
+{% block content %}
+
+<div class="section-pad" style="
+  background-image:
+    linear-gradient(135deg, rgba(3,4,10,0.85) 0%, rgba(7,12,26,0.75) 50%, rgba(3,4,10,0.90) 100%),
+    url({{ url_for('static', filename='images/homepage.png') }});
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+">
+    <div class="container">
+
+        <div class="page-header reveal">
+            <div class="section-label">Open Books</div>
+            <h1 class="section-title">Transparency & <span>Reports</span></h1>
+            <p class="lead">We believe in full accountability. Every rupee is accounted for — download our annual
+                reports.</p>
+            <div class="page-header-line"></div>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="row g-3 mb-5 reveal">
+            <div class="col-md-4">
+                <div class="gold-card p-3 text-center">
+                    <div style="font-size:1.8rem;margin-bottom:0.4rem;">✅</div>
+                    <div style="font-size:0.8rem;font-weight:700;color:var(--gold);">100% Transparent</div>
+                    <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.25rem;">All funds publicly
+                        reported</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="gold-card p-3 text-center">
+                    <div style="font-size:1.8rem;margin-bottom:0.4rem;">🏛️</div>
+                    <div style="font-size:0.8rem;font-weight:700;color:var(--gold);">Govt. Registered NGO</div>
+                    <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.25rem;">Certified non-profit
+                        organization</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="gold-card p-3 text-center">
+                    <div style="font-size:1.8rem;margin-bottom:0.4rem;">📊</div>
+                    <div style="font-size:0.8rem;font-weight:700;color:var(--gold);">Annual Audits</div>
+                    <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.25rem;">Independently audited
+                        yearly</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports List -->
+        {% if reports %}
+        <div class="data-table-wrapper reveal">
+            <div class="data-table-header">
+                <div class="data-table-title">📄 Annual Reports</div>
+                <div class="data-table-count">{{ reports|length }} documents</div>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Report Title</th>
+                        <th>Download</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for report in reports %}
+                    <tr>
+                        <td style="color:var(--text-muted);">{{ loop.index }}</td>
+                        <td style="color:var(--text-primary);font-weight:500;">📄 {{ report.title }}</td>
+                        <td>
+                            <a href="{{ url_for('main.uploaded_file', filename=report.filename) }}" target="_blank"
+                                class="btn-view">
+                                ↓ Download PDF
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center reveal" style="padding:4rem 0;color:var(--text-muted);">
+            <div style="font-size:3rem;margin-bottom:1rem;">📂</div>
+            <div style="font-size:1rem;font-weight:500;color:var(--text-secondary);">No reports uploaded yet</div>
+            <div style="font-size:0.85rem;margin-top:0.5rem;">Annual reports will be published here once available.
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — Madad Kar Foundation{% endblock %}
+
+{% block content %}
+
+<div class="section-pad" style="
+  background-image:
+    linear-gradient(135deg, rgba(3,4,10,0.85) 0%, rgba(7,12,26,0.75) 50%, rgba(3,4,10,0.90) 100%),
+    url({{ url_for('static', filename='images/blog.png') }});
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+">
+    <div class="container">
+
+        <!-- Back link -->
+        <a href="/blog"
+            style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;font-weight:600;color:var(--text-muted);text-decoration:none;margin-bottom:2rem;transition:color 0.2s;"
+            onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">
+            ← Back to Blog
+        </a>
+
+        <!-- Article Card -->
+        <div style="max-width:780px;margin:0 auto;">
+            <div class="glass-card" style="padding:3rem 3.5rem;">
+
+                <!-- Meta -->
+                <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.75rem;">
+                    <span
+                        style="display:inline-block;padding:0.25rem 0.75rem;background:var(--gold-dim);border:1px solid var(--border);border-radius:999px;font-size:0.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);">Blog
+                        Post</span>
+                    <span style="font-size:0.75rem;color:var(--text-muted);">
+                        📅 {{ post.timestamp.strftime('%B %d, %Y') if post.timestamp else '' }}
+                    </span>
+                </div>
+
+                <!-- Title -->
+                <h1
+                    style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:var(--text-primary);line-height:1.2;margin-bottom:1.5rem;">
+                    {{ post.title }}
+                </h1>
+
+                <!-- Gold divider -->
+                <div
+                    style="width:60px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:2px;margin-bottom:2rem;">
+                </div>
+
+                <!-- Body -->
+                <div style="font-size:1rem;line-height:1.9;color:var(--text-secondary);white-space:pre-wrap;">{{
+                    post.content }}</div>
+
+            </div>
+
+            <!-- Author strip -->
+            <div
+                style="margin-top:1.5rem;padding:1.25rem 1.75rem;background:var(--bg-glass);border:1px solid var(--border-subtle);border-radius:var(--radius-md);display:flex;align-items:center;gap:1rem;">
+                <div
+                    style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#e8b84b);display:flex;align-items:center;justify-content:center;font-weight:700;color:#07080d;font-size:1rem;flex-shrink:0;">
+                    M</div>
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;color:var(--text-primary);">Madad Kar Foundation</div>
+                    <div style="font-size:0.72rem;color:var(--text-muted);">Official Blog · Empowering rural communities
+                    </div>
+                </div>
+                <a href="/donate" class="btn-gold" style="margin-left:auto;padding:0.55rem 1.1rem;font-size:0.8rem;">❤
+                    Support Us</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

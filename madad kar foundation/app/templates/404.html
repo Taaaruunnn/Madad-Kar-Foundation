@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}404 — Page Not Found{% endblock %}
+
+{% block content %}
+
+<div class="error-page">
+    <div style="text-align:center;">
+        <div class="error-code">404</div>
+        <h2
+            style="font-family:'Inter',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text-primary);margin-bottom:0.75rem;">
+            Page Not Found</h2>
+        <p style="color:var(--text-muted);margin-bottom:2rem;font-size:0.9rem;">The page you're looking for doesn't
+            exist or has been moved.</p>
+        <a href="/" class="btn-gold">← Back to Home</a>
+    </div>
+</div>
+
+{% endblock %}

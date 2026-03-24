@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Blog — Madad Kar Foundation{% endblock %}
+
+{% block content %}
+
+<div class="section-pad" style="
+  background-image:
+    linear-gradient(135deg, rgba(3,4,10,0.85) 0%, rgba(7,12,26,0.75) 50%, rgba(3,4,10,0.90) 100%),
+    url({{ url_for('static', filename='images/blog.png') }});
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+">
+    <div class="container">
+
+        <div class="page-header reveal">
+            <div class="section-label">Stories & Updates</div>
+            <h1 class="section-title">Our <span>Blog</span></h1>
+            <p class="lead">Real stories from the field — progress, impact, and the human journey of change.</p>
+            <div class="page-header-line"></div>
+        </div>
+
+        {% if posts %}
+        <div class="row g-4">
+            {% for post in posts %}
+            <div
+                class="col-md-6 col-lg-4 reveal {% if loop.index % 3 == 2 %}reveal-delay-1{% elif loop.index % 3 == 0 %}reveal-delay-2{% endif %}">
+                <a href="/blog/{{ post.id }}" style="text-decoration:none;display:block;">
+                    <div class="blog-card" style="cursor:pointer;">
+                        <div class="blog-card-accent"></div>
+                        <div class="blog-card-body">
+                            <div
+                                style="display:inline-block;padding:0.2rem 0.65rem;background:var(--gold-dim);border:1px solid var(--border);border-radius:999px;font-size:0.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;">
+                                Update</div>
+                            <div class="blog-card-title">{{ post.title }}</div>
+                            <div class="blog-card-excerpt">{{ post.content[:150] }}{% if post.content|length > 150
+                                %}...{%
+                                endif %}</div>
+                            <div class="blog-card-meta">
+                                <span>📅 {{ post.timestamp.strftime('%B %d, %Y') if post.timestamp else post.timestamp
+                                    }}</span>
+                                <span class="blog-card-meta-dot"></span>
+                                <span style="color:var(--gold);font-size:0.72rem;font-weight:600;">Read more →</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="text-align:center;padding:5rem 0;color:var(--text-muted);">
+            <div style="font-size:3rem;margin-bottom:1rem;">✍️</div>
+            <div style="font-size:1rem;font-weight:500;color:var(--text-secondary);">No posts yet</div>
+            <div style="font-size:0.85rem;margin-top:0.5rem;">Check back soon for stories from the field.</div>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}
